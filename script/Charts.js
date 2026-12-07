@@ -1,10 +1,9 @@
-// Charts section, rebuilt from Charts.ipynb with Plotly.js.
-// Three charts: 1) job projections, 2) wage vs. MBM threshold, 3) wage change arrows.
 
 
-// ---------- Settings ----------
 
-const dataFolder = "../data/";   // folder with the cleaned CSVs
+//  Settings
+
+const dataFolder = "data/";   // folder with the cleaned CSVs
 
 const projectionYears = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035];
 const wageYears = [2023, 2024, 2025];
@@ -27,19 +26,19 @@ const baseLayout = { paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0
 const plotConfig = { responsive: true, displaylogo: false };
 
 
-// ---------- Data (filled in by start) ----------
+//  Data (filled in by start) 
 
-let projections = [];   // one row per job, one column per year
-let wages = [];         // one row per job and province
-let mbm = [];           // one row per location, component and year
-let locations = [];     // every MBM location, sorted
-let jobs = [];          // { code, title } for every job in the wage data
+let projections = [];   
+let wages = [];         
+let mbm = [];           
+let locations = [];     
+let jobs = [];          
 
 let wageLevel = "low";
 let household = "1_PERSON";
 
 
-// ---------- Helpers ----------
+//  Helpers 
 
 const byId = id => document.getElementById(id);
 const money = n => "$" + Math.round(n).toLocaleString();
@@ -85,7 +84,7 @@ function loadCsv(fileName, requiredColumns) {
 }
 
 
-// ---------- Controls ----------
+// Controls 
 
 // Builds a group of radio buttons inside `container`
 function makeRadios(container, name, options, selected, onChange) {
@@ -96,7 +95,7 @@ function makeRadios(container, name, options, selected, onChange) {
 }
 
 function setupControls() {
-  // Chart 1: job checkboxes (all ticked) and the view toggle
+  // Chart 1: job checkboxes 
   const jobNames = removeDuplicates(projections.map(row => row.Occupation_Name)).sort();
   byId("projJobs").innerHTML = jobNames.map(name =>
     `<label><input type="checkbox" value="${name}" checked> ${name}</label>`
@@ -133,7 +132,7 @@ function setupControls() {
 }
 
 
-// ---------- Chart 1: job projections ----------
+//  Chart 1: job projections 
 
 function drawProjections() {
   const view = document.querySelector('input[name="projView"]:checked').value;   // "index" or "level"
@@ -168,8 +167,7 @@ function drawProjections() {
 }
 
 
-// ---------- Chart 2: wage vs. MBM threshold ----------
-
+//  Chart 2: wage vs. MBM threshold 
 function showMessage(text, color) {
   byId("message").textContent = text;
   byId("message").style.color = color;
@@ -233,7 +231,7 @@ function drawMbm() {
 }
 
 
-// ---------- Chart 3: wage change arrows ----------
+//  Chart 3: wage change arrows 
 
 function drawArrows() {
   const province = getProvince(byId("location").value);
@@ -287,7 +285,7 @@ function drawArrows() {
 }
 
 
-// ---------- Start ----------
+//  Start 
 
 async function start() {
   try {
