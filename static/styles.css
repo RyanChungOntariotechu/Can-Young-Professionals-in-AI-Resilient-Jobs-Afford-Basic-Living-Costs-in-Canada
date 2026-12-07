@@ -1,0 +1,746 @@
+/* Variables & themes */
+
+/* Light theme (default) */
+:root {
+  --bg: #eff5d4;       
+  --ink: #1e2a16;     
+  --line: #a6c06a;    
+  --now: #d0dab6;     
+  --out: #b0382e;     
+  --lubri: "Quantico", sans-serif;
+  --pixel: var(--lubri);  
+  --paper: #fffdf2;        
+  --paperink: #1e2a16;     
+  --body: var(--lubri);    
+}
+
+/* Dark theme: follows the OS setting unless the user forced light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2b3a1f;
+    --ink: #eef5d4;
+    --line: #6f8f3c;
+    --now: #46602d;
+    --out: #ff7a6b;
+    color-scheme: dark;
+  }
+}
+
+/* Dark theme: forced manually with data-theme="dark" */
+:root[data-theme="dark"] {
+  --bg: #2b3a1f;
+  --ink: #eef5d4;
+  --line: #6f8f3c;
+  --now: #46602d;
+  --out: #ff7a6b;
+  color-scheme: dark;
+}
+
+/* Smooth scrolling */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+
+/* Base */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.3rem/1.35 var(--body);
+}
+
+h2 {
+  margin: 0;
+  font: 0.8rem/1.4 var(--pixel);
+}
+
+
+/*3. HOME PAGE */
+
+/* Full-screen centered intro also the padding respects phone notches/home bars) */
+#home {
+  min-height: 100vh;
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  padding: calc(32px + env(safe-area-inset-top, 0px)) 20px calc(32px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.eyebrow {
+  font: 0.6rem/1.6 var(--pixel);
+  letter-spacing: 0.05em;
+}
+
+/* Note: the `font` shorthand comes after font-weight / font-style,
+   so it resets them to normal. Left as-is to keep the current look. */
+h1 {
+  margin: 0;
+  font-weight: 700;
+  font-style: normal;
+  font: clamp(1.6rem, 7vw, 3.2rem)/1.25 var(--lubri);
+}
+
+.tagline {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.7rem;
+}
+
+/* Row of characters on the home page */
+#cast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+#cast .who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font: 1.5rem/1.4 var(--pixel);
+}
+
+#cast .sprite {
+  width: 40px;
+  height: 50px;
+}
+
+/* The rules list */
+.rules {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.rules li {
+  padding: 8px 14px;
+  border: 3px solid var(--line);
+  font-size: 1.3rem;
+  box-sizing: border-box;
+}
+
+/* Pixel-style button */
+.start {
+  display: inline-block;
+  padding: 14px 20px;
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--now);
+  color: var(--ink);
+  text-decoration: none;
+  font: 0.8rem/1.4 var(--pixel);
+}
+
+/* "Press down" effect essentially  button shifts toward its shadow */
+.start:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.start:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+/* Scroll to play */
+.hint { font-size: 1.1rem; }
+
+.hint span {
+  display: inline-block;
+  animation: bob 1s steps(2) infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint span { animation: none; }
+}
+
+
+/*receipt*/
+
+#receipt {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 48px 20px calc(48px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* The paper part */
+.slip {
+  width: min(100%, 380px);
+  box-sizing: border-box;
+  padding: 18px 20px;
+  background: var(--paper);
+  color: var(--paperink);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  text-align: left;
+  font-size: 1.25rem;
+}
+
+.slip a { color: inherit; }
+
+/* Receipt pieces */
+.r-head {
+  text-align: center;
+  font: 0.7rem/1.6 var(--pixel);
+}
+
+.r-who {
+  text-align: center;
+  font-size: 1.1rem;
+  opacity: 0.75;
+}
+
+.r-rule {                       /* dashed divider line */
+  border-top: 2px dashed var(--paperink);
+  margin: 10px 0;
+}
+
+.r-row {                        /* "Rent ........ $1200" row */
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.r-row.unpaid { opacity: 0.5; } /* bills the character couldn't pay */
+
+.r-sub {
+  font-size: 1.05rem;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.r-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 0.7rem/1.8 var(--pixel);
+}
+
+.r-total.bad { color: #b0382e; } /* negative balance */
+
+.r-foot {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 1.1rem;
+}
+
+.r-note {
+  margin: 0;
+  text-align: center;
+}
+
+/* Comparison of all characters results */
+#all-results {
+  width: min(100%, 380px);
+  box-sizing: border-box;
+  padding: 18px 20px;
+  background: var(--paper);
+  color: var(--paperink);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  text-align: left;
+  font-size: 1.25rem;
+}
+
+/* Result bars */
+.r-bar {
+  height: 14px;
+  margin: 4px 0;
+  border: 2px solid var(--paperink);
+}
+
+.r-bar-fill {
+  height: 100%;
+  background: var(--paperink);
+  transition: width 0.4s;
+}
+
+.r-bar.out { border-color: #b0382e; } /* character ran out of money */
+
+@media (prefers-reduced-motion: reduce) {
+  .r-bar-fill { transition: none; }
+}
+
+
+/* 5. CHARACTER SELECTION */
+
+#select {
+  min-height: 100vh;
+  box-sizing: border-box;
+  max-width: 1500px;
+  margin: 0 auto;
+  text-align: center;
+  padding: calc(32px + env(safe-area-inset-top, 0px)) 20px calc(32px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Character select and the info for each character on the right */
+#select-body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* For the characters have it as 3 in a row */
+#picks {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  gap: 12px;
+}
+
+/* One character card buttons*/
+.pick {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  border: 4px solid var(--line);
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Character area */
+.portrait {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--tint) 35%, var(--bg));
+}
+
+.pick .sprite {
+  width: 56px;
+  height: 70px;
+}
+
+/* Name plate under the portrait */
+.plate {
+  flex: 1;                      
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;      
+  gap: 2px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.pname { font: 0.7rem/1.4 var(--pixel); }
+.prole { font-size: 0.95rem; }
+
+/* Card states */
+.pick:hover { border-color: var(--ink); }
+
+.pick:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.pick[aria-pressed="true"] {    /* currently selected */
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+/* Info card for the highlighted character */
+#pick-info {
+  flex: 1 1 300px;
+  max-width: 420px;
+  min-height: 18rem;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  text-align: left;
+  background: var(--paper);
+  color: var(--paperink);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-size: 1.3rem;
+}
+
+#pick-info h3 {
+  margin: 0 0 6px;
+  font: 1.8rem/1.2 var(--pixel);
+  text-transform: uppercase;
+}
+
+#pick-info p { margin: 0 0 10px; }
+
+#pick-info h4 {
+  margin: 14px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px dashed var(--paperink);
+  font: 0.75rem/1.4 var(--pixel);
+  text-transform: uppercase;
+}
+
+.stat {                         /* "Salary ...... $X" row */
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1.15rem;
+}
+
+/* start the month button */
+button.start { cursor: pointer; }
+
+button.start:disabled {         /* until a character is picked */
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+/* Game stages */
+
+#stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  /* Three columns: story card, tiles, characters */
+  display: grid;
+  grid-template-columns: 1fr 240px 240px;
+  grid-template-areas: "card tiles chars";
+  gap: 16px;
+}
+
+/* Pulled up over the stage so scrolling triggers scrollama steps */
+#steps {
+  position: relative;
+  margin-top: -100vh;
+}
+
+.step { height: 70vh; }         /* each scroll step = 70% of screen height */
+
+/* Story card (left column) */
+.card {
+  grid-area: card;
+  align-self: start;
+  margin-top: 12vh;
+  padding: 14px 18px;
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.card p {
+  margin: 10px 0 0;
+  font-size: 1.35rem;
+}
+
+
+/* tiles*/
+
+#tiles {
+  grid-area: tiles;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tile {
+  flex: 1;                      
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 0 10px;
+  border: 3px solid var(--line);
+  margin-top: -3px;             
+}
+
+.tile:first-child { margin-top: 0; }
+
+.tile.current {                 
+  background: var(--now);
+  border-color: var(--ink);
+  position: relative;
+  z-index: 1;                   
+}
+
+.label {
+  font: 50px(--pixel);
+}
+
+/* Small square marker before expense labels */
+.tile.expense .label::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  margin-right: 6px;
+}
+/* character tokens sitting on a tile */
+.tokens {                       
+  display: flex;
+  gap: 2px;
+}
+
+.token.out { opacity: 0.45; }   /* character who is out of money */
+
+/* Default small character size */
+.sprite {
+  width: 18px;
+  height: 22px;
+  display: block;
+}
+
+
+/* 8. CHARACTERS PANEL (right column) */
+
+#chars {
+  grid-area: chars;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Shared die */
+.die-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 8px;
+  font-size: 1.3rem;
+}
+
+.die {
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 1rem var(--pixel);
+}
+
+/* List of characters */
+#char-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.char {
+  flex: 0 0 auto;
+  padding: 8px 0 10px;
+  border-top: 2px dashed var(--line);
+}
+
+.char-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 0.7rem var(--pixel);
+}
+
+.char .label-text {
+  margin-top: 6px;
+  font-size: 1.2rem;
+}
+
+.amount { font: 1rem var(--pixel); }
+.city   { font-size: 1.1rem; }
+
+/* Money bar */
+.bar {
+  height: 8px;
+  margin-top: 6px;
+  border: 2px solid var(--ink);
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;                     
+  background: var(--ink);
+  transition: width 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill { transition: none; }
+}
+
+/* Visibility  */
+.char[hidden] { display: none; }
+#char-list.solo .char { flex: 0 0 auto; }
+
+/* "Out of money" state */
+.char.out .bar-fill { background: var(--out); }
+.char.out .amount   { color: var(--out); }
+.char.out .sprite   { opacity: 0.45; }
+
+/* The character the player picked */
+.char.you { background: var(--now); }
+
+/* "YOU" badge */
+.char.you .char-name::after {   
+  content: "YOU";
+  margin-left: auto;
+  padding: 2px 4px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 0.5rem var(--pixel);
+}
+
+.token.you {                    /* outline around the player's token */
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+
+/* Mobile layout*/
+
+@media (max-width: 720px) {
+  /* Character picker: 2 per row */
+  #picks {
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  /* Stage: tiles + characters on top, story card along the bottom */
+  #stage {
+    grid-template-columns: 150px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "tiles chars"
+      "card card";
+    gap: 12px;
+  }
+
+  .card {
+    align-self: end;
+    margin-top: 0;
+    padding: 10px 14px;
+  }
+
+  .card p {
+    font-size: 1.2rem;
+    margin-top: 6px;
+  }
+
+  /* Compact characters panel */
+  .die-row { margin: 8px 0 4px; }
+  .char .label-text { display: none; }
+  .amount { font-size: 0.8rem; }
+
+  .city {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  /* Home page */
+  .tagline { font-size: 1.45rem; }
+  #cast { gap: 12px; }
+
+  #cast .sprite {
+    width: 32px;
+    height: 40px;
+  }
+}
+
+/* Charts section (bottom of the page) */
+
+#charts {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px calc(48px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chart-card {
+  padding: 18px 20px;
+  background: var(--paper);
+  color: var(--paperink);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-size: 1.1rem;
+}
+
+.chart-card h3 { margin: 0 0 12px; font: 0.8rem/1.4 var(--pixel); }
+
+.ctrl-row { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.ctrl { flex: 1 1 220px; min-width: 0; }
+.ctrl.grow { flex: 3 1 300px; }
+.ctrl-label { font-size: 0.95rem; opacity: 0.7; margin-bottom: 4px; }
+.ctrl label { display: block; }
+.ctrl select { width: 100%; font: inherit; color: inherit; background: var(--paper); border: 2px solid var(--paperink); }
+
+.checks { max-height: 9rem; overflow-y: auto; border: 2px solid var(--paperink); padding: 4px 8px; }
+.checks label { display: block; font-size: 0.95rem; }
+
+.chart-message { margin: 14px 0 0; font-weight: 700; }
+.chart-note { margin: 8px 0; font-size: 0.95rem; opacity: 0.7; }
+
+/* Sources footer */
+
+#sources {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px calc(32px + env(safe-area-inset-bottom, 0px));
+  border-top: 3px solid var(--line);
+  font-size: 1.05rem;
+}
+
+#sources ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#sources li { margin-bottom: 6px; }
+
+#sources a { color: inherit; }   /* stays readable in light and dark themes */
+
+#sources a:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
