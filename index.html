@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survive the month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+
+<header id="home">
+  <h1>Can you survive the month?</h1>
+  <p class="tagline">Do jobs less likely to be affected by AI pay enough for young professionals to cover basic living costs in Canada?</p>
+  <div id="cast" aria-label="The five characters"></div>
+  <ul class="rules">
+    <li>1. Different Jobs, Locations</li>
+    <li>2. Everyone gets paid at the start of the month</li>
+    <li>3. Pay the bills in order</li>
+    <li>4. Do they survive the month?</li>
+  </ul>
+  <a class="start" href="#select">PRESS START</a>
+  <div class="hint"><span aria-hidden="true">▼</span> Scroll to play</div>
+</header>
+
+<section id="select">
+  <h2>Choose your character</h2>
+  <div id="select-body">
+    <div id="picks"></div>
+    <div id="pick-info" aria-live="polite"><p>Pick someone to follow through the month.</p></div>
+  </div>
+  <button type="button" class="start" id="go" disabled>START THE MONTH</button>
+</section>
+
+<div id="game">
+<div id="stage">
+  <div class="card" aria-live="polite"><h2 id="card-title"></h2><p id="card-text"></p></div>
+  <div id="tiles"></div>
+  <div id="chars">
+    <h2>Characters</h2>
+    <div class="die-row"><div class="die" id="die"></div><span>Shared die</span></div>
+    <div id="char-list"></div>
+  </div>
+</div>
+<div id="steps"></div>
+</div>
+
+<section id="receipt">
+  <h2>Month-end receipt</h2>
+  <div class="slip" id="receipt-slip"></div>
+  <a class="start" href="#select">PICK ANOTHER</a>
+</section>
+
+<section id="charts">
+  <h2>The data behind the game</h2>
+
+  <div class="chart-card">
+    <h3>1. Job projections, 2026–2035</h3>
+    <div class="ctrl-row">
+      <div class="ctrl grow">
+        <div class="ctrl-label">Jobs</div>
+        <div id="projJobs" class="checks"></div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-label">View</div>
+        <label><input type="radio" name="projView" value="index" checked> Growth (2026 = 100)</label>
+        <label><input type="radio" name="projView" value="level"> Employment (people)</label>
+      </div>
+    </div>
+    <div id="projChart"></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>2. Can wages cover the Market Basket Measure (MBM)?</h3>
+    <div class="ctrl-row">
+      <div class="ctrl"><div class="ctrl-label">Job</div><select id="job"></select></div>
+      <div class="ctrl"><div class="ctrl-label">Location</div><select id="location"></select></div>
+      <div class="ctrl"><div class="ctrl-label">Household size</div><div id="household"></div></div>
+      <div class="ctrl"><div class="ctrl-label">Wage level</div><div id="wageLevel"></div></div>
+    </div>
+    <p id="message" class="chart-message"></p>
+    <div id="mbmChart"></div>
+    <p class="chart-note">Monthly pre-tax wage for one earner vs. the monthly MBM threshold. Low = bottom of the Job Bank wage range (closest to a starting wage). The MBM is based on after-tax income, so a close result is optimistic.</p>
+  </div>
+
+  <div class="chart-card">
+    <h3>3. How much did wages rise, 2023–2025?</h3>
+    <p class="chart-note">Each arrow starts at the 2023 wage and points to the 2025 wage. Green = went up, red = went down. Uses the Location and Wage level selected in section 2.</p>
+    <div id="arrowChart"></div>
+  </div>
+</section>
+
+<footer id="sources">
+  <h2>Sources</h2>
+  <ul>
+    <li>Job projections: <a href="https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890/resource/da1135c5-a1df-4a07-a81e-de308ae6cce6" target="_blank" rel="noopener">Open Government Portal</a></li>
+    <li>Wages: <a href="https://open.canada.ca/data/en/dataset/adad580f-76b0-4502-bd05-20c125de9116/resource/9da94d63-b178-4a64-aeb3-b6a3bd721ad2" target="_blank" rel="noopener">Open Government Portal</a></li>
+    <li>Market Basket Measure: <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110006601" target="_blank" rel="noopener">Statistics Canada, Table 11-10-0066-01</a></li>
+    <li>AI exposure: <a href="https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.3286" target="_blank" rel="noopener">Felten, Raj &amp; Seamans (2021), Strategic Management Journal</a></li>
+  </ul>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+<script src="script/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="script/charts.js"></script>
+</body>
+</html>
